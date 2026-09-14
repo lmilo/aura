@@ -1,0 +1,27 @@
+# Infraestructura declarada, para no reconstruir el servicio a mano si hay
+# que recrearlo. Render lee este archivo al conectar el repositorio.
+#
+# Ojo: aqui NO va la base de datos. La de Render en plan gratuito expira a
+# los 30 dias y despues se borra; la nuestra vive en Neon.
+services:
+  - type: web
+    name: aura
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /api/salud
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: NUXT_SESSION_PASSWORD
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: NUXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

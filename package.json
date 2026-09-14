@@ -1,0 +1,46 @@
+{
+  "name": "aura",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.3.0",
+  "scripts": {
+    "dev": "nuxt dev --port 3040",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generar": "drizzle-kit generate",
+    "db:migrar": "tsx --env-file=.env server/db/migrar.ts",
+    "db:sembrar": "tsx --env-file=.env server/db/sembrar.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.125.0",
+    "@nuxtjs/color-mode": "^3.5.2",
+    "@stripe/stripe-js": "^4.10.0",
+    "bcryptjs": "^3.0.2",
+    "drizzle-orm": "^0.44.7",
+    "h3": "^1.15.0",
+    "nuxt": "^4.5.2",
+    "nuxt-auth-utils": "^0.5.27",
+    "postgres": "^3.4.7",
+    "stripe": "^17.4.0",
+    "vue": "^3.5.41",
+    "vue-router": "^5.2.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@nuxt/fonts": "^0.14.0",
+    "@nuxt/test-utils": "^4.1.0",
+    "@tailwindcss/vite": "~4.3.3",
+    "@types/node": "^24.9.2",
+    "drizzle-kit": "^0.31.6",
+    "tailwindcss": "~4.1.18",
+    "tsx": "^4.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.1.3"
+  }
+}

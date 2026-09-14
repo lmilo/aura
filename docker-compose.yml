@@ -1,0 +1,23 @@
+# Postgres local para desarrollo. En produccion la base vive en Neon (ver
+# render.yaml): la de Render en plan gratuito expira a los 30 dias.
+services:
+  db:
+    container_name: aura-postgres
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: aura
+      POSTGRES_PASSWORD: aura
+      POSTGRES_DB: aura
+    ports:
+      # 5442 y no 5432: en esta maquina ya hay Postgres de otros proyectos en
+      # 5433, 5435, 5436, 5437, 5438 y 5441 (bruma).
+      - '5442:5432'
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aura']
+      interval: 5s
+      retries: 10
+
+volumes:
+  datos:
