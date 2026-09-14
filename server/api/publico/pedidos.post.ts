@@ -41,8 +41,20 @@ export default defineEventHandler(async (event) => {
 
   await db.insert(pedidoLineas).values(lineas.map((l) => ({ ...l, pedidoId: pedido.id })))
 
-  const { clientSecret, paymentIntentId } = await crearIntentoPago(pedido)
-  await db.update(pedidos).set({ stripePaymentIntentId: paymentIntentId }).where(eq(pedidos.id, pedido.id))
+  // El pedido ya quedó guardado con sus líneas congeladas — eso NO se
+  // revierte si Stripe falla. Sin llaves reales configuradas (o con la
+  // placeholder de .env.example), crearIntentoPago tira un error de la API
+  // de Stripe; se atrapa acá para que el cliente reciba un aviso honesto
+  // ("no se pudo iniciar el pago") en vez de que el pedido entero se pierda
+  // y el usuario vea un 500 con el mensaje crudo de Stripe.
+  let clientSecret: string | null = null
+  try {
+    const intento = await crearIntentoPago(pedido)
+    clientSecret = intento.clientSecret
+    await db.update(pedidos).set({ stripePaymentIntentId: intento.paymentIntentId }).where(eq(pedidos.id, pedido.id))
+  } catch {
+    clientSecret = null
+  }
 
   return { codigo: pedido.codigo, total, clientSecret }
 })

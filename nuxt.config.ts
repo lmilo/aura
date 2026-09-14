@@ -30,6 +30,14 @@ export default defineNuxtConfig({
     }
   },
 
+  fonts: {
+    families: [
+      { name: 'Cormorant', provider: 'google', weights: [500, 600] },
+      { name: 'Work Sans', provider: 'google', weights: [400, 500, 600] },
+      { name: 'Space Mono', provider: 'google', weights: [400, 700] }
+    ]
+  },
+
   vite: {
     // `as any`: pnpm resuelve dos copias de vite (la de Nuxt y la que
     // arrastra @nuxt/test-utils/vitest) con tipos nominalmente distintos

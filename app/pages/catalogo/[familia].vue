@@ -1,0 +1,30 @@
+<script setup lang="ts">
+definePageMeta({ layout: 'default' })
+
+const ruta = useRoute()
+const { data: familias } = await useFetch('/api/publico/categorias')
+const familia = computed(() => familias.value?.find((f) => String(f.id) === ruta.params.familia))
+
+useSeoMeta({
+  title: () => familia.value?.nombre ?? 'Catálogo',
+  description: () => familia.value?.descripcion ?? ''
+})
+</script>
+
+<template>
+  <div class="mx-auto max-w-6xl px-6 py-12">
+    <div class="mt-6 flex flex-wrap gap-3">
+      <NuxtLink v-for="f in familias" :key="f.id" :to="`/catalogo/${f.id}`">
+        <PastillaFamilia :nombre="f.nombre" />
+      </NuxtLink>
+    </div>
+
+    <template v-if="familia">
+      <h1 class="mt-8 font-display text-4xl">{{ familia.nombre }}</h1>
+      <p class="mt-2 max-w-xl text-tinta-media">{{ familia.descripcion }}</p>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <TarjetaProducto v-for="p in familia.productos" :key="p.id" :producto="p" :familia-nombre="familia.nombre" />
+      </div>
+    </template>
+  </div>
+</template>

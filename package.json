@@ -22,6 +22,7 @@
     "@stripe/stripe-js": "^4.10.0",
     "bcryptjs": "^3.0.2",
     "drizzle-orm": "^0.44.7",
+    "gsap": "^3.15.0",
     "h3": "^1.15.0",
     "nuxt": "^4.5.2",
     "nuxt-auth-utils": "^0.5.27",

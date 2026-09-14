@@ -1,1 +1,130 @@
 @import 'tailwindcss';
+
+/*
+ * Tokens de marca — ver /_branding/TOKENS.md. Papel (claro) es la raiz;
+ * `.dark` (que @nuxtjs/color-mode aplica con classSuffix:'') sobreescribe
+ * con la variante oscura, no es un invertido matematico del claro.
+ */
+:root {
+  --bg: #f5ecdd;
+  --bg-elevado: #fbf5ea;
+  --borde: rgba(43, 32, 22, 0.12);
+  --tinta: #2b2016;
+  --tinta-media: #5c4e3f;
+  --tinta-tenue: #8c7c68;
+
+  --acento: #c1502e;
+  --acento-fuerte: #a03f22;
+  --acento-tinta: #fbf0e6;
+
+  --exito: #4f7a4a;
+  --peligro: #b23b3b;
+
+  --familia-cafe: #8a5a34;
+  --familia-paramo: #5e7a52;
+  --familia-madera: #4a4038;
+  --familia-citricos: #d98a3d;
+  --familia-especias: #a63b2e;
+
+  --vidrio: rgba(251, 245, 234, 0.6);
+  --vidrio-borde: rgba(43, 32, 22, 0.14);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.dark {
+  --bg: #221a14;
+  --bg-elevado: #2c2118;
+  --borde: rgba(243, 232, 216, 0.12);
+  --tinta: #f3e8d8;
+  --tinta-media: #c2b29c;
+  --tinta-tenue: #8a7a66;
+
+  --acento: #e08858;
+  --acento-fuerte: #efa379;
+  --acento-tinta: #241109;
+
+  --exito: #6fa86a;
+  --peligro: #d9635f;
+
+  --familia-cafe: #c99a6d;
+  --familia-paramo: #8bb17d;
+  --familia-madera: #a89a89;
+  --familia-citricos: #f0ac5f;
+  --familia-especias: #d97a6a;
+
+  --vidrio: rgba(44, 33, 24, 0.55);
+  --vidrio-borde: rgba(243, 232, 216, 0.1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevado: var(--bg-elevado);
+  --color-borde: var(--borde);
+  --color-tinta: var(--tinta);
+  --color-tinta-media: var(--tinta-media);
+  --color-tinta-tenue: var(--tinta-tenue);
+  --color-acento: var(--acento);
+  --color-acento-fuerte: var(--acento-fuerte);
+  --color-exito: var(--exito);
+  --color-peligro: var(--peligro);
+
+  --font-display: 'Cormorant', ui-serif, serif;
+  --font-sans: 'Work Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--tinta);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/*
+ * El vidrio SOLO se usa en /checkout (ver BRAND.md) — en el resto de la app
+ * las superficies son solidas (.tarjeta).
+ */
+.panel-vidrio {
+  background: var(--vidrio);
+  backdrop-filter: blur(16px) saturate(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 20px;
+}
+
+.tarjeta {
+  background: var(--bg-elevado);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+}
+
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.dato {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
