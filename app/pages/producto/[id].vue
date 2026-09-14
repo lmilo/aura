@@ -71,16 +71,59 @@ function agregarAlCarrito() {
   agregado.value = true
   setTimeout(() => (agregado.value = false), 1400)
 }
+
+// Colores de familia (calcados de --familia-* en main.css) para teñir la
+// cera del visor 3D — un lookup simple en vez de leer la variable CSS
+// computada, que en SSR/hidratación llega tarde para el primer frame.
+const COLOR_FAMILIA: Record<string, string> = {
+  Café: '#8a5a34',
+  'Flores de páramo': '#5e7a52',
+  'Madera y humo': '#4a4038',
+  'Cítricos del Caribe': '#d98a3d',
+  Especias: '#a63b2e'
+}
+const colorFamilia3D = computed(() => COLOR_FAMILIA[familiaNombre.value] ?? '#c99a6d')
+
+const vista = ref<'foto' | '3d'>('foto')
 </script>
 
 <template>
   <div v-if="producto" class="mx-auto max-w-5xl px-6 py-12">
     <div class="grid gap-10 md:grid-cols-2">
-      <div class="tarjeta aspect-square overflow-hidden">
-        <img v-if="producto.imagenUrl" :src="producto.imagenUrl" :alt="producto.nombre" class="h-full w-full object-cover" />
-        <div v-else class="flex h-full items-center justify-center text-tinta-tenue">
-          <IconoVela class="h-16 w-16" />
+      <div>
+        <div class="mb-3 flex gap-1 rounded-full border border-[var(--borde)] p-1 text-sm" role="tablist">
+          <button
+            role="tab"
+            :aria-selected="vista === 'foto'"
+            class="rounded-full px-4 py-1.5 transition-colors"
+            :class="vista === 'foto' ? 'bg-acento text-[var(--acento-tinta)]' : 'text-tinta-media'"
+            @click="vista = 'foto'"
+          >
+            Foto
+          </button>
+          <button
+            role="tab"
+            :aria-selected="vista === '3d'"
+            class="rounded-full px-4 py-1.5 transition-colors"
+            :class="vista === '3d' ? 'bg-acento text-[var(--acento-tinta)]' : 'text-tinta-media'"
+            @click="vista = '3d'"
+          >
+            Vista 3D
+          </button>
         </div>
+        <div class="tarjeta aspect-square overflow-hidden">
+          <img
+            v-if="vista === 'foto' && producto.imagenUrl"
+            :src="producto.imagenUrl"
+            :alt="producto.nombre"
+            class="h-full w-full object-cover"
+          />
+          <div v-else-if="vista === 'foto'" class="flex h-full items-center justify-center text-tinta-tenue">
+            <IconoVela class="h-16 w-16" />
+          </div>
+          <VelaVisor3D v-else :color-familia="colorFamilia3D" :nombre="producto.nombre" />
+        </div>
+        <p v-if="vista === '3d'" class="mt-2 text-center text-xs text-tinta-tenue">Arrastra para girar</p>
       </div>
       <div>
         <PastillaFamilia v-if="familiaNombre" :nombre="familiaNombre" />
