@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Pedido confirmado' })
+useSeoMeta({ title: 'Pedido confirmado', robots: 'noindex, nofollow' })
 const ruta = useRoute()
 </script>
 

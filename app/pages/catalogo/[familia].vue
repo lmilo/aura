@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { AROMAS } from '~/data/aromas'
+
 definePageMeta({ layout: 'default' })
 
 const ruta = useRoute()
 const { data: familias } = await useFetch('/api/publico/categorias')
 const familia = computed(() => familias.value?.find((f) => String(f.id) === ruta.params.familia))
+const aromaRelacionado = computed(() => AROMAS.find((a) => a.familiaNombre === familia.value?.nombre))
 
 useSeoMeta({
   title: () => familia.value?.nombre ?? 'Catálogo',
-  description: () => familia.value?.descripcion ?? ''
+  description: () => familia.value?.descripcion ?? '',
+  robots: 'index, follow'
 })
 </script>
 
@@ -25,6 +29,13 @@ useSeoMeta({
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <TarjetaProducto v-for="p in familia.productos" :key="p.id" :producto="p" :familia-nombre="familia.nombre" />
       </div>
+      <NuxtLink
+        v-if="aromaRelacionado"
+        :to="`/aroma/${aromaRelacionado.slug}`"
+        class="mt-10 inline-block text-sm text-tinta-media hover:text-acento"
+      >
+        Leer sobre la nota {{ familia.nombre }} →
+      </NuxtLink>
     </template>
   </div>
 </template>

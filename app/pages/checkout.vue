@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Pagar', description: 'Termina tu pedido en Aura.' })
+useSeoMeta({ title: 'Pagar', description: 'Termina tu pedido en Aura.', robots: 'noindex, nofollow' })
 
 const { lineas, total, vaciar } = useCarrito()
 const config = useRuntimeConfig()

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { SITE_URL } from '../../../shared/sitio'
+
 definePageMeta({ layout: 'default' })
 
 const ruta = useRoute()
@@ -8,10 +10,57 @@ const familiaNombre = computed(
   () => familias.value?.find((f) => f.productos.some((p) => p.id === producto.value?.id))?.nombre ?? ''
 )
 
+const url = computed(() => `${SITE_URL}/producto/${producto.value?.id}`)
+// og:image y el `image` de Product en JSON-LD exigen URL absoluta — los
+// validadores de rich results de Google descartan rutas relativas.
+const imagenAbsoluta = computed(() =>
+  producto.value?.imagenUrl ? `${SITE_URL}${producto.value.imagenUrl}` : undefined
+)
+
 useSeoMeta({
   title: () => producto.value?.nombre ?? 'Producto',
   description: () => producto.value?.descripcion ?? '',
-  ogImage: () => producto.value?.imagenUrl ?? undefined
+  // 'product' es un og:type válido en la práctica, pero exige declarar el
+  // namespace product: (og:price:amount, etc.) para que valga la pena frente
+  // a 'website' — sin eso, y sin esa unión en el tipo de unhead, no aporta.
+  ogType: 'website',
+  ogUrl: () => url.value,
+  ogTitle: () => producto.value?.nombre ?? '',
+  ogDescription: () => producto.value?.descripcion ?? '',
+  ogImage: () => imagenAbsoluta.value,
+  twitterCard: 'summary_large_image',
+  robots: () => (producto.value?.activo ? 'index, follow' : 'noindex, follow')
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: () => url.value }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: computed(() => {
+        if (!producto.value) return '{}'
+        return JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: producto.value.nombre,
+          description: producto.value.descripcion,
+          image: imagenAbsoluta.value ? [imagenAbsoluta.value] : undefined,
+          category: familiaNombre.value || undefined,
+          url: url.value,
+          offers: {
+            '@type': 'Offer',
+            url: url.value,
+            priceCurrency: 'COP',
+            price: producto.value.precio,
+            availability: producto.value.activo
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/OutOfStock',
+            itemCondition: 'https://schema.org/NewCondition'
+          }
+        })
+      })
+    }
+  ]
 })
 
 const { agregar } = useCarrito()

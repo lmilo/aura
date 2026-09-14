@@ -1,10 +1,47 @@
 <script setup lang="ts">
+import { SITE_URL } from '../../shared/sitio'
+
 definePageMeta({ layout: 'default' })
 
 useSeoMeta({
   title: 'Velas artesanales colombianas',
   description:
-    'Aura: velas y fragancias artesanales inspiradas en lugares reales de Colombia — café, páramo, madera y humo, cítricos del Caribe, especias.'
+    'Aura: velas y fragancias artesanales inspiradas en lugares reales de Colombia — café, páramo, madera y humo, cítricos del Caribe, especias.',
+  ogType: 'website',
+  ogUrl: SITE_URL,
+  ogTitle: 'Aura — velas artesanales colombianas',
+  ogDescription: 'Velas y fragancias inspiradas en lugares reales de Colombia.',
+  twitterCard: 'summary_large_image',
+  robots: 'index, follow'
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: SITE_URL }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#org`,
+            name: 'Aura',
+            url: SITE_URL,
+            description: 'Velas y fragancias artesanales inspiradas en lugares reales de Colombia.'
+          },
+          {
+            '@type': 'LocalBusiness',
+            '@id': `${SITE_URL}/#negocio`,
+            name: 'Aura',
+            url: SITE_URL,
+            priceRange: '$$',
+            areaServed: 'CO'
+          }
+        ]
+      })
+    }
+  ]
 })
 
 const { data: familias } = await useFetch('/api/publico/categorias')

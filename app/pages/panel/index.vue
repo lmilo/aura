@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'panel', middleware: 'auth' })
-useSeoMeta({ title: 'Pedidos' })
+useSeoMeta({ title: 'Pedidos', robots: 'noindex, nofollow' })
 
 type EstadoPedido = 'pendiente' | 'pagado' | 'cancelado'
 type Pedido = {

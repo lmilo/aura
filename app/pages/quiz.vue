@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Encuentra tu aroma', description: 'Un quiz corto que recomienda tu familia olfativa Aura.' })
+useSeoMeta({
+  title: 'Encuentra tu aroma',
+  description: 'Un quiz corto que recomienda tu familia olfativa Aura.',
+  robots: 'index, follow'
+})
 
 type Pregunta = { clave: 'estadoAnimo' | 'momentoDelDia' | 'intensidadPreferida' | 'notaAEvitar'; texto: string; opciones: string[] }
 

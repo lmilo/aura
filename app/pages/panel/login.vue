@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Entrar al panel' })
+useSeoMeta({ title: 'Entrar al panel', robots: 'noindex, nofollow' })
 
 const { fetch: refrescarSesion } = useUserSession()
 const ruta = useRoute()

@@ -35,6 +35,7 @@ const { cantidadTotal, abierto } = useCarrito()
     <footer class="mx-auto w-full max-w-6xl px-6 py-10 text-sm text-tinta-tenue">
       <div class="flex flex-col items-start justify-between gap-4 border-t border-[var(--borde)] pt-6 sm:flex-row sm:items-center">
         <p>Aura — velas y fragancias artesanales de Colombia.</p>
+        <NuxtLink to="/aroma" class="hover:text-acento">Notas y guías olfativas</NuxtLink>
         <p>© 2026</p>
       </div>
     </footer>

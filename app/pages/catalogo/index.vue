@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Catálogo', description: 'Todas las velas y fragancias artesanales de Aura, por familia olfativa.' })
+useSeoMeta({
+  title: 'Catálogo',
+  description: 'Todas las velas y fragancias artesanales de Aura, por familia olfativa.',
+  robots: 'index, follow'
+})
 
 const { data: familias } = await useFetch('/api/publico/categorias')
 
