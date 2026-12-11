@@ -35,7 +35,10 @@ function guardar() {
 }
 
 export function useCarrito() {
-  cargar()
+  // Después de hidratar, no durante el setup: si no, el badge del carrito
+  // sale en el cliente y no en el HTML del servidor (hydration mismatch).
+  if (getCurrentInstance()) onMounted(cargar)
+  else cargar()
 
   const total = computed(() => lineas.value.reduce((acc, l) => acc + l.precio * l.cantidad, 0))
   const cantidadTotal = computed(() => lineas.value.reduce((acc, l) => acc + l.cantidad, 0))

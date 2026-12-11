@@ -1,4 +1,4 @@
-import { SITE_URL } from '../../shared/sitio'
+import { SITE_URL } from '#shared/sitio'
 
 // Panel y checkout son privados/transaccionales, no se rastrean.
 export default defineEventHandler((event) => {

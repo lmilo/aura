@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm'
 import { AROMAS } from '../../app/data/aromas'
 import { useDb } from '../db/cliente'
 import { categorias, productos } from '../db/esquema'
-import { SITE_URL } from '../../shared/sitio'
+import { SITE_URL } from '#shared/sitio'
 
 /**
  * Dinamico de verdad: las URL de producto y familia se generan consultando

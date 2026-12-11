@@ -34,12 +34,12 @@ async function enviar() {
 
     <form class="mt-8 space-y-4" @submit.prevent="enviar">
       <div>
-        <label class="mb-1 block text-sm text-tinta-media">Correo</label>
-        <input v-model="email" type="email" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-3 py-2.5" />
+        <label for="login-email" class="mb-1 block text-sm text-tinta-media">Correo</label>
+        <input id="login-email" v-model="email" autocomplete="username" type="email" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-3 py-2.5" />
       </div>
       <div>
-        <label class="mb-1 block text-sm text-tinta-media">Contraseña</label>
-        <input v-model="password" type="password" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-3 py-2.5" />
+        <label for="login-password" class="mb-1 block text-sm text-tinta-media">Contraseña</label>
+        <input id="login-password" v-model="password" autocomplete="current-password" type="password" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-3 py-2.5" />
       </div>
       <p v-if="error" class="text-sm text-peligro">{{ error }}</p>
       <button

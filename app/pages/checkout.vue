@@ -128,16 +128,16 @@ async function pagar() {
 
       <form v-if="!clientSecret" class="mt-8 space-y-4" @submit.prevent="crearPedido">
         <div>
-          <label class="mb-1 block text-sm text-tinta-media">Nombre</label>
-          <input v-model="nombre" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-4 py-2.5" />
+          <label for="co-nombre" class="mb-1 block text-sm text-tinta-media">Nombre</label>
+          <input id="co-nombre" v-model="nombre" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-4 py-2.5" />
         </div>
         <div>
-          <label class="mb-1 block text-sm text-tinta-media">Correo</label>
-          <input v-model="email" type="email" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-4 py-2.5" />
+          <label for="co-email" class="mb-1 block text-sm text-tinta-media">Correo</label>
+          <input id="co-email" v-model="email" type="email" required class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-4 py-2.5" />
         </div>
         <div>
-          <label class="mb-1 block text-sm text-tinta-media">Dirección de envío</label>
-          <textarea v-model="direccion" required rows="2" class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-4 py-2.5" />
+          <label for="co-direccion" class="mb-1 block text-sm text-tinta-media">Dirección de envío</label>
+          <textarea id="co-direccion" v-model="direccion" required rows="2" class="w-full rounded-[10px] border border-[var(--borde)] bg-[var(--bg-elevado)] px-4 py-2.5" />
         </div>
         <p v-if="errorPedido" class="text-sm text-peligro">{{ errorPedido }}</p>
         <button

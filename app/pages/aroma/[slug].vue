@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { AROMAS, buscarAroma } from '~/data/aromas'
-import { SITE_URL } from '../../../shared/sitio'
+import { SITE_URL } from '#shared/sitio'
 
 const ruta = useRoute()
 const aroma = computed(() => buscarAroma(String(ruta.params.slug)))
