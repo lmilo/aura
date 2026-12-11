@@ -1,7 +1,6 @@
-import { eq } from 'drizzle-orm'
 import { useDb } from '../../db/cliente'
-import { pedidos } from '../../db/esquema'
 import { verificarFirmaWebhook } from '../../utils/pagos'
+import { aplicarEventoPago } from '../../utils/webhook'
 
 /**
  * Fuente de verdad del pago: nunca se marca `pagado` desde el cliente ni
@@ -16,16 +15,15 @@ export default defineEventHandler(async (event) => {
   const cuerpoCrudo = await readRawBody(event)
   if (!cuerpoCrudo) throw createError({ statusCode: 400, message: 'Cuerpo vacío' })
 
-  const evento = verificarFirmaWebhook(cuerpoCrudo, firma)
-  const db = useDb()
-
-  if (evento.type === 'payment_intent.succeeded') {
-    const intento = evento.data.object
-    await db
-      .update(pedidos)
-      .set({ estado: 'pagado', pagadoEn: new Date() })
-      .where(eq(pedidos.stripePaymentIntentId, intento.id))
+  let evento
+  try {
+    evento = verificarFirmaWebhook(cuerpoCrudo, firma)
+  } catch {
+    // Firma inválida: 400 para que Stripe no la trate como caída del servidor.
+    throw createError({ statusCode: 400, message: 'Firma de Stripe inválida' })
   }
+
+  await aplicarEventoPago(evento, useDb())
   // payment_intent.payment_failed: no cambia el estado, queda `pendiente`
   // y el cliente puede reintentar el pago con el mismo pedido.
 

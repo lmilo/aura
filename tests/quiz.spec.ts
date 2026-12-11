@@ -21,10 +21,18 @@ vi.mock('@anthropic-ai/sdk', () => ({
   }
 }))
 
+const RESPUESTAS = {
+  estadoAnimo: 'Tranquilo',
+  momentoDelDia: 'Noche de descanso',
+  intensidadPreferida: 'Sutil',
+  notaAEvitar: 'Cítrico'
+}
+
 describe('recomendarPorQuiz', () => {
   beforeEach(() => {
     crearMock.mockReset()
     process.env.ANTHROPIC_API_KEY = 'sk-ant-test'
+    vi.resetModules()
   })
 
   it('parsea el bloque tool_use y nunca llama a la API real', async () => {
@@ -39,12 +47,7 @@ describe('recomendarPorQuiz', () => {
     })
 
     const { recomendarPorQuiz } = await import('../server/utils/quiz')
-    const resultado = await recomendarPorQuiz({
-      estadoAnimo: 'relajado',
-      momentoDelDia: 'noche',
-      intensidadPreferida: 'suave',
-      notaAEvitar: 'cítricos'
-    })
+    const resultado = await recomendarPorQuiz(RESPUESTAS)
 
     expect(resultado.familiaRecomendada).toBe('Café')
     expect(resultado.productosRecomendadosIds).toEqual([10])
@@ -52,12 +55,49 @@ describe('recomendarPorQuiz', () => {
     expect(crearMock.mock.calls[0][0].model).toBe('claude-haiku-4-5-20251001')
   })
 
-  it('falla claro si falta ANTHROPIC_API_KEY', async () => {
+  it('descarta ids inventados por el modelo y usa solo los del catálogo', async () => {
+    crearMock.mockResolvedValue({
+      content: [
+        {
+          type: 'tool_use',
+          name: 'recomendar',
+          input: { familiaRecomendada: 'Café', productosRecomendadosIds: [999, 10, 10], razon: 'x' }
+        }
+      ]
+    })
+    const { recomendarPorQuiz } = await import('../server/utils/quiz')
+    const r = await recomendarPorQuiz(RESPUESTAS)
+    expect(r.origen).toBe('ia')
+    expect(r.productosRecomendadosIds).toEqual([10])
+  })
+
+  it('limita la salida a 300 tokens', async () => {
+    crearMock.mockResolvedValue({ content: [] })
+    const { recomendarPorQuiz } = await import('../server/utils/quiz')
+    await recomendarPorQuiz(RESPUESTAS)
+    expect(crearMock.mock.calls[0][0].max_tokens).toBeLessThanOrEqual(300)
+  })
+
+  it('cae al respaldo si la API falla', async () => {
+    crearMock.mockRejectedValue(new Error('529 overloaded'))
+    const { recomendarPorQuiz } = await import('../server/utils/quiz')
+    const r = await recomendarPorQuiz(RESPUESTAS)
+    expect(r.origen).toBe('respaldo')
+    expect(r.productosRecomendadosIds).toEqual([10])
+  })
+
+  it('cae al respaldo si el modelo no devuelve tool_use', async () => {
+    crearMock.mockResolvedValue({ content: [{ type: 'text', text: 'hola' }] })
+    const { recomendarPorQuiz } = await import('../server/utils/quiz')
+    expect((await recomendarPorQuiz(RESPUESTAS)).origen).toBe('respaldo')
+  })
+
+  it('cae al respaldo, sin llamar a la API, si falta ANTHROPIC_API_KEY', async () => {
     delete process.env.ANTHROPIC_API_KEY
     vi.resetModules()
     const { recomendarPorQuiz } = await import('../server/utils/quiz')
-    await expect(
-      recomendarPorQuiz({ estadoAnimo: 'a', momentoDelDia: 'b', intensidadPreferida: 'c', notaAEvitar: 'd' })
-    ).rejects.toThrow()
+    const r = await recomendarPorQuiz(RESPUESTAS)
+    expect(r.origen).toBe('respaldo')
+    expect(crearMock).not.toHaveBeenCalled()
   })
 })

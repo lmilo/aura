@@ -6,14 +6,7 @@ useSeoMeta({
   robots: 'index, follow'
 })
 
-type Pregunta = { clave: 'estadoAnimo' | 'momentoDelDia' | 'intensidadPreferida' | 'notaAEvitar'; texto: string; opciones: string[] }
-
-const PREGUNTAS: Pregunta[] = [
-  { clave: 'estadoAnimo', texto: '¿Cómo quieres sentirte?', opciones: ['Tranquilo', 'Con energía', 'Nostálgico', 'Enfocado'] },
-  { clave: 'momentoDelDia', texto: '¿Para qué momento es?', opciones: ['Mañana', 'Tarde de trabajo', 'Noche de descanso', 'Una cena'] },
-  { clave: 'intensidadPreferida', texto: '¿Qué tan intenso lo prefieres?', opciones: ['Sutil', 'Equilibrado', 'Envolvente'] },
-  { clave: 'notaAEvitar', texto: '¿Qué prefieres evitar?', opciones: ['Dulce', 'Cítrico', 'Ahumado', 'Floral'] }
-]
+import { PREGUNTAS } from '#shared/quiz'
 
 const paso = ref(0)
 const respuestas = reactive<Record<string, string>>({})
@@ -22,6 +15,7 @@ const error = ref('')
 const resultado = ref<{
   familiaRecomendada: string
   razon: string
+  origen?: 'ia' | 'respaldo'
   productos: { id: number; nombre: string; precio: number; imagenUrl: string | null }[]
 } | null>(null)
 
