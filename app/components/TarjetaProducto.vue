@@ -11,6 +11,11 @@ defineProps<{
       <img
         v-if="producto.imagenUrl"
         :src="producto.imagenUrl"
+        :srcset="srcsetImagen(producto.imagenUrl)"
+        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+        loading="lazy"
+        width="800"
+        height="800"
         :alt="producto.nombre"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />

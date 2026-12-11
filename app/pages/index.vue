@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE_URL } from '../../shared/sitio'
+import { SITE_URL } from '#shared/sitio'
 
 definePageMeta({ layout: 'default' })
 
@@ -101,6 +101,9 @@ onMounted(async () => {
             <img
               v-if="f.productos[0]?.imagenUrl"
               :src="f.productos[0].imagenUrl"
+              :srcset="srcsetImagen(f.productos[0].imagenUrl)"
+              sizes="(min-width: 1024px) 33vw, 100vw"
+              loading="lazy"
               :alt="f.nombre"
               class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />

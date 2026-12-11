@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SITE_URL } from '../../../shared/sitio'
+import { SITE_URL } from '#shared/sitio'
 
 definePageMeta({ layout: 'default' })
 
@@ -115,6 +115,8 @@ const vista = ref<'foto' | '3d'>('foto')
           <img
             v-if="vista === 'foto' && producto.imagenUrl"
             :src="producto.imagenUrl"
+            :srcset="srcsetImagen(producto.imagenUrl)"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             :alt="producto.nombre"
             class="h-full w-full object-cover"
           />

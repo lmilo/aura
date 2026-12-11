@@ -3,7 +3,7 @@ import { generarCodigo } from '../../shared/codigo'
 import { closeDb, useDb } from './cliente'
 import { categorias, pedidoLineas, pedidos, productos, usuarios } from './esquema'
 
-const email = process.env.SEMILLA_EMAIL ?? 'aura@ejemplo.com'
+const email = process.env.SEMILLA_EMAIL ?? 'aura@example.com'
 const clave = process.env.SEMILLA_CLAVE ?? 'cambiame'
 
 const db = useDb()
@@ -175,7 +175,7 @@ if (existentes.length === 0 && Object.keys(productoIds).length > 0) {
         codigo: generarCodigo(),
         estado,
         clienteNombre: 'Cliente de prueba',
-        clienteEmail: 'cliente@ejemplo.com',
+        clienteEmail: 'cliente@example.com',
         direccionEnvio: 'Calle 10 # 5-30, Bogotá',
         total,
         pagadoEn: estado === 'pagado' ? new Date() : null

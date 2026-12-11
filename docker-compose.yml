@@ -9,9 +9,9 @@ services:
       POSTGRES_PASSWORD: aura
       POSTGRES_DB: aura
     ports:
-      # 5442 y no 5432: en esta maquina ya hay Postgres de otros proyectos en
-      # 5433, 5435, 5436, 5437, 5438 y 5441 (bruma).
-      - '5442:5432'
+      # 5452 y no 5432: en esta maquina ya hay Postgres de otros proyectos en
+      # 5433-5438, 5441 (bruma) y 5442 (restaurante-demo).
+      - '5452:5432'
     volumes:
       - datos:/var/lib/postgresql/data
     healthcheck:

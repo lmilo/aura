@@ -37,7 +37,7 @@ const { lineas, total, abierto, quitar, cambiarCantidad } = useCarrito()
       <div v-else class="mt-6 flex-1 space-y-4 overflow-y-auto">
         <div v-for="l in lineas" :key="l.productoId" class="flex gap-3">
           <div class="h-16 w-16 shrink-0 overflow-hidden rounded-[10px] bg-[var(--bg)]">
-            <img v-if="l.imagenUrl" :src="l.imagenUrl" :alt="l.nombre" class="h-full w-full object-cover" />
+            <img v-if="l.imagenUrl" :src="miniaturaImagen(l.imagenUrl)" :alt="l.nombre" class="h-full w-full object-cover" />
           </div>
           <div class="flex-1">
             <p class="text-sm font-medium leading-tight">{{ l.nombre }}</p>
