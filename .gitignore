@@ -11,3 +11,6 @@ dist
 
 # Runbook local de la skill napkin, no compartir
 .claude/napkin.md
+
+# Capturas del MCP de Playwright
+.playwright-mcp/
